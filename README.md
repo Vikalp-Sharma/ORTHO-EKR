@@ -3,7 +3,7 @@
 **Orthogonal Everlasting Keychain & Ratchet (`v0.1.0`)**  
 A `#![forbid(unsafe_code)]` Rust reference implementation and security verification suite for the **Five-Layer Orthogonal Everlasting Cryptographic Keychain** designed to eliminate single-family post-quantum, classical RSA-2048/ECDH, active-quantum MitM, PRNG, and AEAD failure modes.
 
-[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-Edition%202024%20%7C%20forbid(unsafe_code)-orange.svg)](src/lib.rs)
 [![Tests](https://img.shields.io/badge/Security%20Tests-7%2F7%20Passed-brightgreen.svg)](tests/security_properties.rs)
 
@@ -114,4 +114,6 @@ assert_eq!(&*plaintext, b"Sovereign top-secret payload");
 
 ## License
 
-Licensed under the **Apache License, Version 2.0** ([LICENSE](LICENSE)).
+Copyright (c) 2026 Vikalp Sharma. All rights reserved.
+
+This repository is proprietary source code and research published for viewing only. No permission is granted to copy, modify, redistribute, sublicense, or create derivative works from any file in this repository without explicit prior written permission from the copyright holder. External crates declared in `Cargo.toml` remain subject to their respective upstream licenses. See [LICENSE](LICENSE) for full terms.
