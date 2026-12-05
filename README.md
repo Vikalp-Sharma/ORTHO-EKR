@@ -9,6 +9,16 @@ A `#![forbid(unsafe_code)]` Rust reference implementation and security verificat
 
 ---
 
+## TL;DR
+
+**ORTHO-EKR** is a pure-Rust (`#![forbid(unsafe_code)]`) post-quantum key-agreement and ratcheting protocol designed so an attacker must break **five independent cryptographic barriers**—plus a dual-source hardware entropy root—instead of one algorithm family:
+
+- **Zero single-point crypto failure**: Combines dual hardware RNG health checks (`RBG3`), an unstructured + code + classical initial handshake (`FrodoKEM + HQC + X448`), an `AND`-gated dual-family authenticator (`SLH-DSA ∧ ML-DSA`), an alternating PQ double-ratchet with `GF(2^8)` MDS erasure coding (`MF-SPQR`), an information-theoretic Toeplitz secrecy overlay (`Q-BSM / HELP-Fold / OTP`), and three-pass key-committing AEAD (`AES-256-GCM-SIV + XChaCha20-Poly1305 + SHA3-256 CMT-4`).
+- **Practical speed**: Parallel KEM handshake (`1.3×–1.8×`), >10× DoS fast-reject on forged auth frames, and `221.54 MiB/s` encrypt / `125.65 MiB/s` decrypt throughput in host benchmarks.
+- **Verify in one command**: Run `RUSTFLAGS="-C target-cpu=native" cargo test --release` (`7/7` security property tests passing).
+
+---
+
 ## Why ORTHO-EKR?
 
 Classical RSA-2048/ECC faces rapidly shrinking quantum factoring estimates (from ~1B physical qubits in 2012 down to ~898K noisy qubits / ~22.6K cat qubits in recent blueprints), while single-family post-quantum systems (e.g., standalone module-lattice KEMs or classically authenticated PQC hybrids like TLS 1.3 `X25519MLKEM768`, Signal `PQXDH/SPQR`, and Apple `PQ3`) leave two critical gaps open:
