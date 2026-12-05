@@ -1,11 +1,17 @@
+<div align="center">
+
 # ORTHO-EKR
 
 **Orthogonal Everlasting Keychain & Ratchet (`v0.1.0`)**  
-A `#![forbid(unsafe_code)]` Rust reference implementation and security verification suite for the **Five-Layer Orthogonal Everlasting Cryptographic Keychain** designed to eliminate single-family post-quantum, classical RSA-2048/ECDH, active-quantum MitM, PRNG, and AEAD failure modes.
+*`#![forbid(unsafe_code)]` Rust reference implementation & security verification suite eliminating single-family PQC, classical RSA-2048/ECDH, active-quantum MitM, PRNG, and AEAD failure modes.*
 
-[![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-Edition%202024%20%7C%20forbid(unsafe_code)-orange.svg)](src/lib.rs)
-[![Tests](https://img.shields.io/badge/Security%20Tests-7%2F7%20Passed-brightgreen.svg)](tests/security_properties.rs)
+[![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg?style=for-the-badge)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-Edition%202024%20%7C%20forbid(unsafe_code)-orange.svg?style=for-the-badge)](src/lib.rs)
+[![Tests](https://img.shields.io/badge/Security%20Tests-7%2F7%20Passed-brightgreen.svg?style=for-the-badge)](tests/security_properties.rs)
+
+[TL;DR](#tldr) • [Why ORTHO-EKR](#why-ortho-ekr) • [Optimizations](#implemented-optimizations--protocol-improvements) • [Quickstart](#quickstart) • [Research & Data](#repository-contents--research-data) • [License](#license)
+
+</div>
 
 ---
 
@@ -27,7 +33,18 @@ Classical RSA-2048/ECC faces rapidly shrinking quantum factoring estimates (from
 
 **ORTHO-EKR** forces an attacker to defeat **five orthogonal barriers simultaneously**:
 
+```mermaid
+flowchart BT
+    L0["Layer 0: NIST SP 800-90C RBG3 Entropy Root (QRNG + TRNG + RCT/APT)"]
+    L1["Layer 1: Zero-Structured-Lattice Tri-Family KEM + OrthoCombine (Frodo + HQC + X448)"]
+    L2["Layer 2: Active-Quantum Dual Auth AND Gate (SLH-DSA ∧ ML-DSA Fast-Reject)"]
+    L3["Layer 3: Multi-Family Sparse PQ Ratchet (X448 + GF(2^8) MDS eFrodo/ML-KEM <-> HQC)"]
+    L4["Layer 4: Information-Theoretic Secrecy Overlay (Toeplitz Q-BSM / HELP-Fold / Mode 4B OTP)"]
+    L5["Layer 5: Three-Pass Key-Committing AEAD (AES-256-GCM-SIV + XChaCha20 + SHA3 CMT-4)"]
+    L0 --> L1 --> L2 --> L3 --> L4 --> L5
 ```
+
+```text
   Layer 5: Poettering–Rösler Three-Pass Cascaded Key-Committing AEAD
            [ AES-256-GCM-SIV (inner) + XChaCha20-Poly1305 (outer) + SHA3-256 CMT-4 ]
                                         ▲
