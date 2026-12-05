@@ -1,0 +1,48 @@
+[package]
+name = "ortho-ekr"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+authors = ["Vikalp Sharma <m4xcyan@gmail.com>"]
+description = "ORTHO-EKR: Five-Layer Orthogonal Everlasting Keychain & Alternating-Family Post-Quantum Ratchet"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/Vikalp-Sharma/ORTHO-EKR"
+keywords = ["cryptography", "post-quantum", "frodokem", "hqc", "keychain"]
+categories = ["cryptography"]
+
+[dependencies]
+frodo-kem-rs = { version = "0.10.0", default-features = true }
+pqcrypto-hqc = "0.2.2"
+pqcrypto-traits = "0.3.5"
+ml-kem = { version = "0.3.4", features = ["getrandom", "zeroize"] }
+ml-dsa = { version = "0.1.2", features = ["zeroize"] }
+slh-dsa = { version = "0.2.0", features = ["zeroize"] }
+x448 = "0.14.0-pre.12"
+aes-gcm-siv = { version = "0.12.1", features = ["zeroize"] }
+chacha20poly1305 = { version = "0.11.0", features = ["zeroize"] }
+sha3 = "0.12.0"
+sha2 = "0.11.3"
+hmac = "0.13.0"
+tiny-keccak = { version = "2.0.2", features = ["kmac", "shake", "sha3"] }
+zeroize = { version = "1.9.2", features = ["derive"] }
+subtle = "2.6.1"
+thiserror = "2.0"
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+getrandom = "0.4"
+rand_core = "0.10.1"
+kem = "0.3.0"
+signature = "3.0.0"
+
+[dev-dependencies]
+criterion = { version = "0.6", features = ["html_reports"] }
+
+[[bench]]
+name = "ortho_bench"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,66 @@
+{
+  "cpu_model": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "profiles": [
+    {
+      "profile": "ORTHO-EKR-Standard",
+      "kem_keygen_seq_ms": 16.028578000000003,
+      "kem_keygen_par_ms": 13.438737,
+      "kem_encaps_seq_ms": 30.507181000000003,
+      "kem_encaps_par_ms": 26.806601,
+      "kem_decaps_seq_ms": 43.102923000000004,
+      "kem_decaps_par_ms": 40.760754000000006,
+      "ek_wire_bytes": 20226,
+      "ct_wire_bytes": 24874,
+      "prekey_dual_sig_verify_ms": 6.149784,
+      "prekey_bundle_wire_bytes": 54645
+    },
+    {
+      "profile": "ORTHO-EKR-Sovereign",
+      "kem_keygen_seq_ms": 30.028213,
+      "kem_keygen_par_ms": 25.685689,
+      "kem_encaps_seq_ms": 85.089014,
+      "kem_encaps_par_ms": 65.42153,
+      "kem_decaps_seq_ms": 109.19947300000001,
+      "kem_decaps_par_ms": 98.508564,
+      "ek_wire_bytes": 28837,
+      "ct_wire_bytes": 36221,
+      "prekey_dual_sig_verify_ms": 5.753635,
+      "prekey_bundle_wire_bytes": 63256
+    },
+    {
+      "profile": "ORTHO-EKR-SovereignShake",
+      "kem_keygen_seq_ms": 45.651882,
+      "kem_keygen_par_ms": 25.802208,
+      "kem_encaps_seq_ms": 75.513528,
+      "kem_encaps_par_ms": 50.300931,
+      "kem_decaps_seq_ms": 96.075321,
+      "kem_decaps_par_ms": 81.294093,
+      "ek_wire_bytes": 28837,
+      "ct_wire_bytes": 36221,
+      "prekey_dual_sig_verify_ms": 2.548242,
+      "prekey_bundle_wire_bytes": 63256
+    }
+  ],
+  "layer3_erasure": {
+    "efrodo_payload_bytes": 43152,
+    "k_data_512b_shards": 85,
+    "r_parity_shards": 24,
+    "encode_us": 1056.432,
+    "decode_fast_0loss_us": 12.908000000000001,
+    "decode_20pct_loss_us": 1790.7330000000002
+  },
+  "layer4_qbsm": {
+    "alpha_90_eps128_sample_bytes": 1277,
+    "alpha_90_eps256_sample_bytes": 1704,
+    "alpha_99_eps128_sample_bytes": 12767,
+    "alpha_99_eps256_sample_bytes": 17034,
+    "extract_512bit_from_alpha99_eps256_us": 2553.51
+  },
+  "layer5_three_pass_aead": {
+    "chunk_64k_encrypt_ms": 0.282120335,
+    "chunk_64k_decrypt_3pass_ms": 0.497410415,
+    "encrypt_throughput_mbps": 221.53667157668733,
+    "decrypt_3pass_throughput_mbps": 125.65076668127266,
+    "fixed_wire_overhead_bytes": 100
+  }
+}

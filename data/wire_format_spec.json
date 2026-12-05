@@ -1,0 +1,67 @@
+{
+  "algo_ids": {
+    "0x10": "FrodoKEM-976-AES",
+    "0x11": "FrodoKEM-1344-AES",
+    "0x12": "FrodoKEM-1344-SHAKE",
+    "0x13": "eFrodoKEM-1344-AES",
+    "0x14": "eFrodoKEM-1344-SHAKE",
+    "0x20": "HQC-192",
+    "0x21": "HQC-256",
+    "0x30": "ML-KEM-1024",
+    "0x40": "X448",
+    "0x50": "SLH-DSA-SHAKE-256s",
+    "0x51": "ML-DSA-87"
+  },
+  "layer5_overhead_bytes": {
+    "aes_gcm_siv_nonce": 12,
+    "inner_polyval_tag": 16,
+    "outer_poly1305_tag": 16,
+    "sha3_256_cmt4_tag": 32,
+    "total_fixed_overhead": 100,
+    "xchacha20_nonce": 24
+  },
+  "profiles": {
+    "0x01": {
+      "kem": [
+        "FrodoKEM-976-AES",
+        "HQC-192",
+        "X448"
+      ],
+      "name": "ORTHO-EKR-Standard",
+      "q_bsm_eps": "2^-128",
+      "ratchet": [
+        "ML-KEM-1024 (64B)",
+        "HQC-192 (256B)",
+        "X448"
+      ]
+    },
+    "0x02": {
+      "kem": [
+        "FrodoKEM-1344-AES",
+        "HQC-256",
+        "X448"
+      ],
+      "name": "ORTHO-EKR-Sovereign",
+      "q_bsm_eps": "2^-256",
+      "ratchet": [
+        "eFrodoKEM-1344-AES (512B)",
+        "HQC-256 (256B)",
+        "X448"
+      ]
+    },
+    "0x03": {
+      "kem": [
+        "FrodoKEM-1344-SHAKE",
+        "HQC-256",
+        "X448"
+      ],
+      "name": "ORTHO-EKR-SovereignShake",
+      "q_bsm_eps": "2^-256",
+      "ratchet": [
+        "eFrodoKEM-1344-SHAKE (512B)",
+        "HQC-256 (256B)",
+        "X448"
+      ]
+    }
+  }
+}
